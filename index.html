@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUREN — Веб-студия</title>
+  <meta name="description" content="AUREN — независимая веб-студия. Создаём современные сайты, которые помогают бизнесу расти." />
+  
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link href="https://fonts.bunny.net/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --default-font-family: "Inter", system-ui, sans-serif;
+    }
+  </style>
+  
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <canvas id="webgl-bg"></canvas>
+
+  <header class="site-header" id="header">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 lg:px-8">
+      <a href="#" class="text-[13px] font-semibold tracking-[0.12em] text-white">
+        AUREN <span class="text-white/35 font-medium">/ WEB</span>
+      </a>
+
+      <nav class="desktop-nav hidden items-center gap-7 md:flex">
+        <a href="#services" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+          </svg>
+          Услуги
+        </a>
+        <a href="#works" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+          </svg>
+          Работы
+        </a>
+        <a href="#process" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+          </svg>
+          О нас
+        </a>
+        <a href="#contact" class="nav-link">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+          </svg>
+          Контакты
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню">
+    <a href="#services">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+      </svg>
+      Услуги
+    </a>
+    <a href="#works">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+      </svg>
+      Работы
+    </a>
+    <a href="#process">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+      </svg>
+      О нас
+    </a>
+    <a href="#contact">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+      </svg>
+      Контакты
+    </a>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="hero-glow"></div>
+      <div class="hero-glow-2"></div>
+      <div class="mx-auto max-w-6xl px-5 pb-14 pt-14 lg:px-8 lg:pt-20 lg:pb-18">
+        <div class="max-w-3xl">
+          <div class="mb-5">
+            <span class="badge inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide">
+              Независимая веб-студия
+            </span>
+          </div>
+          <h1 class="mb-4 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            Создаём сайты, которые помогают бизнесу расти.
+          </h1>
+          <p class="mb-8 max-w-xl text-[17px] leading-relaxed text-white/55">
+            Разрабатываем современные сайты для компаний, предпринимателей и онлайн-проектов.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#contact" class="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm">
+              Обсудить проект
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a href="#works" class="inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium text-white/60 transition hover:text-white">
+              Наши работы
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-line mx-auto max-w-6xl"></div>
+
+    <!-- Services -->
+    <section id="services" class="py-14 lg:py-18">
+      <div class="mx-auto max-w-6xl px-5 lg:px-8">
+        <h2 class="mb-7 text-2xl font-semibold text-white sm:text-[1.7rem]">Что мы делаем</h2>
+        
+        <div class="grid gap-3.5 sm:grid-cols-2">
+          <div class="card service-card group rounded-2xl p-5">
+            <div class="service-icon mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] text-white/75">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25A2.25 2.25 0 0 1 5.25 3h13.5A2.25 2.25 0 0 1 21 5.25Z" />
+              </svg>
+            </div>
+            <h3 class="mb-1 text-[16px] font-semibold text-white">Сайты для бизнеса</h3>
+            <p class="text-sm leading-relaxed text-white/48">Корпоративные сайты и лендинги</p>
+          </div>
+          
+          <div class="card service-card group rounded-2xl p-5">
+            <div class="service-icon mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] text-white/75">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+              </svg>
+            </div>
+            <h3 class="mb-1 text-[16px] font-semibold text-white">Интернет-магазины</h3>
+            <p class="text-sm leading-relaxed text-white/48">Продуманные каталоги и продажи</p>
+          </div>
+          
+          <div class="card service-card group rounded-2xl p-5">
+            <div class="service-icon mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] text-white/75">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+              </svg>
+            </div>
+            <h3 class="mb-1 text-[16px] font-semibold text-white">Дизайн</h3>
+            <p class="text-sm leading-relaxed text-white/48">Современный UI и UX</p>
+          </div>
+          
+          <div class="card service-card group rounded-2xl p-5">
+            <div class="service-icon mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] text-white/75">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+              </svg>
+            </div>
+            <h3 class="mb-1 text-[16px] font-semibold text-white">Разработка</h3>
+            <p class="text-sm leading-relaxed text-white/48">Адаптивность и функциональность</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-line mx-auto max-w-6xl"></div>
+
+    <!-- Works -->
+    <section id="works" class="py-14 lg:py-18">
+      <div class="mx-auto max-w-6xl px-5 lg:px-8">
+        <h2 class="mb-7 text-2xl font-semibold text-white sm:text-[1.7rem]">Избранные проекты</h2>
+        
+        <div class="grid gap-5 lg:grid-cols-2">
+          <a href="projects/nova-remont/index.html" class="project-card group block">
+            <div class="browser-bar">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+            </div>
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="assets/project-construction.jpg" alt="NOVA Ремонт — сайт строительной компании" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-[15px] font-medium text-white">Строительная компания</h3>
+                  <p class="mt-0.5 text-[13px] text-white/42">NOVA Ремонт — премиальный ремонт</p>
+                </div>
+                <span class="text-[11px] font-medium tracking-wide text-white/30 uppercase">2025</span>
+              </div>
+            </div>
+          </a>
+          
+          <a href="projects/makeup/index.html" class="project-card group block">
+            <div class="browser-bar">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+            </div>
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="assets/project-makeup.jpg" alt="Сайт визажиста" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-[15px] font-medium text-white">Сайт визажиста</h3>
+                  <p class="mt-0.5 text-[13px] text-white/42">Профессиональный макияж и beauty</p>
+                </div>
+                <span class="text-[11px] font-medium tracking-wide text-white/30 uppercase">2025</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-line mx-auto max-w-6xl"></div>
+
+    <!-- Process -->
+    <section id="process" class="py-14 lg:py-18">
+      <div class="mx-auto max-w-6xl px-5 lg:px-8">
+        <div class="card rounded-2xl p-5 sm:p-7 lg:p-8">
+          <h2 class="mb-6 text-xl font-semibold text-white sm:text-[1.5rem]">Путь заказчика</h2>
+          
+          <div class="space-y-3">
+            <div class="process-step rounded-xl border border-white/[0.05] bg-white/[0.02] p-4 text-center">
+              <div class="mx-auto mb-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] text-white/55">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.059-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+                </svg>
+              </div>
+              <h3 class="mb-0.5 text-[15px] font-medium text-white">Знакомство и обсуждение</h3>
+              <p class="text-[13px] text-white/42">Рассказываете о своей задаче</p>
+            </div>
+            
+            <div class="flex justify-center text-white/15">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+              </svg>
+            </div>
+            
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="process-step rounded-xl border border-white/[0.05] bg-white/[0.02] p-4 text-center">
+                <div class="mx-auto mb-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] text-white/55">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
+                  </svg>
+                </div>
+                <h3 class="mb-0.5 text-[15px] font-medium text-white">Дизайн</h3>
+                <p class="text-[13px] text-white/42">Концепция и структура</p>
+              </div>
+              
+              <div class="process-step rounded-xl border border-white/[0.05] bg-white/[0.02] p-4 text-center">
+                <div class="mx-auto mb-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] text-white/55">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                  </svg>
+                </div>
+                <h3 class="mb-0.5 text-[15px] font-medium text-white">Разработка</h3>
+                <p class="text-[13px] text-white/42">Создание сайта</p>
+              </div>
+            </div>
+            
+            <div class="flex justify-center text-white/15">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+              </svg>
+            </div>
+            
+            <div class="process-step rounded-xl border border-white/[0.05] bg-white/[0.02] p-4 text-center">
+              <div class="mx-auto mb-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.05] text-white/55">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 2.448-2.448c.104.02.208.04.312.06a14.926 14.926 0 0 1 2.58 5.84 14.9 14.9 0 0 1-2.58 5.84Z" />
+                </svg>
+              </div>
+              <h3 class="mb-0.5 text-[15px] font-medium text-white">Запуск проекта</h3>
+              <p class="text-[13px] text-white/42">Готовый сайт и передача заказчику</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-line mx-auto max-w-6xl"></div>
+
+    <!-- Contact -->
+    <section id="contact" class="py-14 lg:py-18">
+      <div class="mx-auto max-w-6xl px-5 lg:px-8">
+        <div class="card relative overflow-hidden rounded-2xl px-6 py-12 text-center sm:px-10 sm:py-14">
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,197,94,0.07),transparent_65%)]"></div>
+          
+          <h2 class="relative mb-2.5 text-2xl font-semibold text-white sm:text-[1.85rem]">Есть идея для проекта?</h2>
+          <p class="relative mx-auto mb-8 max-w-md text-[15px] text-white/48">
+            Напишите — обсудим задачу и предложим решение.
+          </p>
+
+          <div class="relative flex flex-wrap items-center justify-center gap-3">
+            <a href="https://t.me/maxsah1" target="_blank" rel="noopener noreferrer"
+               class="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06-.01.24 0 .38z"/>
+              </svg>
+              Telegram
+            </a>
+            <a href="mailto:maxsahakyan1000@gmail.com"
+               class="btn-email inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+              </svg>
+              Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/5 py-6">
+    <div class="mx-auto max-w-6xl px-5 text-center text-[13px] lg:px-8">
+      <div class="footer-text">© 2026 AUREN. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
